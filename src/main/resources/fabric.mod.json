@@ -16,7 +16,7 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"nullworks.simply.blocks.SimplyBlocks"
+			"nullworks.simply.blocks.SimplyBlocksMain"
 		],
 		"fabric-datagen": [
 			"nullworks.simply.blocks.SimplyBlocksDataGenerator"
