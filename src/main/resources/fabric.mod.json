@@ -3,15 +3,15 @@
 	"id": "simplyblocks",
 	"version": "${version}",
 	"name": "SimplyBlocks",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "Minecraft Modding has never been easier. . .",
 	"authors": [
-		"Me!"
+		"Nullworks"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://modrinth.com/mods/SimplyBlocks",
+		"sources": "https://github.com/indru-dev/SimplyBlocks"
 	},
-	"license": "CC0-1.0",
+	"license": "Apache License, Version 2.0",
 	"icon": "assets/simplyblocks/icon.png",
 	"environment": "*",
 	"entrypoints": {
@@ -22,9 +22,6 @@
 			"nullworks.simply.blocks.SimplyBlocksDataGenerator"
 		]
 	},
-	"mixins": [
-		"simplyblocks.mixins.json"
-	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.3",

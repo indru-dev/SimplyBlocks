@@ -4,24 +4,27 @@ import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.resources.Identifier;
 
+import nullworks.simply.blocks.items.SimplyItems;
+import nullworks.simply.blocks.items.SimplyItemsBase;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class SimplyBlocks implements ModInitializer {
 	public static final String MOD_ID = "simplyblocks";
-
-	// This logger is used to write text to the console and the log file.
-	// It is considered best practice to use your mod id as the logger's name.
-	// That way, it's clear which mod wrote info, warnings, and errors.
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	@Override
 	public void onInitialize() {
-		// This code runs as soon as Minecraft is in a mod-load-ready state.
-		// However, some things (like resources) may still be uninitialized.
-		// Proceed with mild caution.
+		// Initialization
+		SimplyItemsBase.init();
+		LOGGER.info("Loaded SimplyBlocks API!");
 
-		LOGGER.info("Hello Fabric world!");
+		// Test (Sapphire Item)
+		SimplyItems items = SimplyItems.newItemList(MOD_ID);
+		items.newItem()
+				.name("Sapphire")
+				.id("sapphire")
+				.create();
 	}
 
 	public static Identifier id(String path) {
