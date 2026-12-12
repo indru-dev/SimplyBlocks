@@ -18,13 +18,6 @@ public class SimplyBlocks implements ModInitializer {
 		// Initialization
 		SimplyItemsBase.init();
 		LOGGER.info("Loaded SimplyBlocks API!");
-
-		// Test (Sapphire Item)
-		SimplyItems items = SimplyItems.newItemList(MOD_ID);
-		items.newItem()
-				.name("Sapphire")
-				.id("sapphire")
-				.create();
 	}
 
 	public static Identifier id(String path) {
