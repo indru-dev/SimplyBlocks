@@ -19,11 +19,9 @@ public class SimplyBlocksMain implements ModInitializer {
 		SimplyItemInst.init();
 		LOGGER.info("Loaded SimplyBlocks API!");
 
-		// Demo
-		SimplyItems.newItem(MOD_ID)
-				.name("Better Emerald")
-				.id("better_emerald")
-				.flat_item("emerald")
+		SimplyItems.newFlatItem(MOD_ID)
+				.name("Sapphire")
+				.id("sapphire")
 				.create();
 	}
 

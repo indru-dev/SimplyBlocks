@@ -6,55 +6,47 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
-import nullworks.simply.blocks.contracts.SimplyRegistry;
 import nullworks.simply.blocks.internal.SimplyInstance;
-import org.apache.logging.log4j.core.config.plugins.validation.constraints.NotBlank;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.function.Function;
 
 
-@SimplyRegistry(method = "create")
-public class SimplyItemInst extends SimplyInstance<SimplyItemInst> {
+public abstract class SimplyItemInst <T extends SimplyItemInst<T>> extends SimplyInstance<T> {
 
     // The following code satisfies the abstract parent class.
     @Override public String getModuleName() { return "SimplyItems"; }
-    @Override public String getGeneratorName() { return "Item"; }
     public SimplyItemInst(String MOD_ID) {
         super(MOD_ID);
     }
 
-    // We add our own texture function.
-    private Identifier layer0;
-    public Identifier GetTex0() { return layer0; }
-
-    public SimplyItemInst flat_item(@NotBlank String texture) {
-        isBlank(texture, "texture");
-        this.layer0 = Identifier.fromNamespaceAndPath(MODID, texture);
-        return self();
-    }
-
     // SimplyRegistry scans the source for a method named "create" as we gave it.
+    // Unused Return Value is a warning that none of us cares about anyway.
+    // Again, never suppress warnings unless you know what you're doing.
+    @SuppressWarnings("UnusedReturnValue")
     public Item create() {
+        isBlank(NAME, "name");
+        isBlank(ID, "id");
+        isBlank(MODID, "Mod ID");
+
          Item item = Helper.register(
                  Helper.createID(MODID, ID),
                  Item::new,
                  new Item.Properties()
          );
 
-         registry.add(new SimplyItem(item, layer0));
+         register(item);
          return item;
     }
 
-    // This registry is for Data Generation.
-    // It generates Item Models.
-    private static List<SimplyItem> registry = new ArrayList<>();
-    public static List<SimplyItem> GetRegistry() { return registry; }
+    // This gets filled in depending on item type.
+    // Important for textures and models.
+    // They must also check the validity of any functions they use (like texture())
+    public abstract void register(Item item);
 
 }
 
 // Just a helper class.
+// It follows the official Fabric Docs 26.3 for creating Items.
 class Helper {
 
     public static ResourceKey<Item> createID(String id, String name) {

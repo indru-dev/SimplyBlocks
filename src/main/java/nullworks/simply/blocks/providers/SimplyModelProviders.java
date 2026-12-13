@@ -10,8 +10,9 @@ import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
-import nullworks.simply.blocks.items.SimplyItem;
 import nullworks.simply.blocks.items.SimplyItemInst;
+import nullworks.simply.blocks.items.data.SimplyFlatItemData;
+import nullworks.simply.blocks.items.types.SimplyFlatItem;
 import org.jetbrains.annotations.NotNull;
 
 public class SimplyModelProviders extends FabricModelProvider {
@@ -26,20 +27,10 @@ public class SimplyModelProviders extends FabricModelProvider {
     // For items
     @Override
     public void generateItemModels(ItemModelGenerators itemModelGenerators) {
-        for (SimplyItem inst : SimplyItemInst.GetRegistry()) {
+        // We have to consider each item type.
 
-            Identifier model = ModelTemplates.FLAT_ITEM.create(
-                    inst.item(),
-                    TextureMapping.singleSlot(TextureSlot.LAYER0, new Material(inst.texture())),
-                    itemModelGenerators.modelOutput
-            );
+        SimplyFlatItem.generate(itemModelGenerators);
 
-            itemModelGenerators.itemModelOutput.accept(
-                    inst.item(),
-                    ItemModelUtils.plainModel(model)
-            );
-
-        }
     }
 
 }
