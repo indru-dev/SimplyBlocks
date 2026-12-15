@@ -18,7 +18,7 @@ import org.jetbrains.annotations.NotNull;
 public class SimplyModelProviders extends FabricModelProvider {
 
     public SimplyModelProviders(FabricPackOutput output) { super(output); }
-    @Override public @NotNull String getName() { return "SimplyItemsProvider"; }
+    @Override public @NotNull String getName() { return "SimplyModelProviders"; }
 
     // For blocks
     @Override

@@ -4,6 +4,7 @@ import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.resources.Identifier;
 
+import net.minecraft.world.item.CreativeModeTabs;
 import nullworks.simply.blocks.items.SimplyItemInst;
 import nullworks.simply.blocks.items.SimplyItems;
 import org.slf4j.Logger;
@@ -22,6 +23,7 @@ public class SimplyBlocksMain implements ModInitializer {
 		SimplyItems.newFlatItem(MOD_ID)
 				.name("Sapphire")
 				.id("sapphire")
+				.creativeTab(CreativeModeTabs.INGREDIENTS)
 				.create();
 	}
 

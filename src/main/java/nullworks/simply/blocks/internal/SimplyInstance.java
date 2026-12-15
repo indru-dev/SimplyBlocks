@@ -1,6 +1,10 @@
 package nullworks.simply.blocks.internal;
 
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import org.apache.logging.log4j.core.config.plugins.validation.constraints.NotBlank;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public abstract class SimplyInstance <T extends SimplyInstance<T>> {
 
@@ -56,13 +60,6 @@ public abstract class SimplyInstance <T extends SimplyInstance<T>> {
     }
 
     // Instead of creating a registration function,
-    // We use an annotation.
-    // They're very cool and maybe intimidating, but it's very simple.
-    // Refer to SimplyRegistry class and SimplyProcessor in contracts/.
-    // If it's overwhelming,
-    // Do not worry at all, as it is just a little QoL for me as an API developer.
-    // Making a block is not even half bad.
-    // These advanced APIs are just to make your and my life easier!
-    // Oh no, I should have just used multiline comments lol
+    // We let the item/block instance handle it.
 
 }
