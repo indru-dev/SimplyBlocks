@@ -16,15 +16,7 @@ public class SimplyBlocksMain implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		// Initialization
-		SimplyItemInst.init();
 		LOGGER.info("Loaded SimplyBlocks API!");
-
-		SimplyItems.newFlatItem(MOD_ID)
-				.name("Sapphire")
-				.id("sapphire")
-				.creativeTab(CreativeModeTabs.INGREDIENTS)
-				.create();
 	}
 
 	public static Identifier id(String path) {

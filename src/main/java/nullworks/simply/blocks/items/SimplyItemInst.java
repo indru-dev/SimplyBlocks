@@ -10,9 +10,11 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import nullworks.simply.blocks.internal.SimplyInstance;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Function;
 
 
@@ -39,13 +41,15 @@ public abstract class SimplyItemInst <T extends SimplyItemInst<T>> extends Simpl
          );
 
          // Creative Tabs
-         for (ResourceKey<CreativeModeTab> tab : tabs) {
-             CreativeModeTabEvents.modifyOutputEvent(tab)
-                     .register((creative) -> creative.accept(item));
+         if (!tabs.isEmpty()) {
+             for (ResourceKey<CreativeModeTab> tab : tabs) {
+                 CreativeModeTabEvents.modifyOutputEvent(tab)
+                         .register((creative) -> creative.accept(item));
+             }
          }
 
          // We add the name of our item to translations.
-         if (!NAME.isBlank()) {
+         if (strNotNull(NAME)) {
             translations.add(new SimplyItemTranslation(item, NAME));
          }
 
@@ -57,7 +61,8 @@ public abstract class SimplyItemInst <T extends SimplyItemInst<T>> extends Simpl
     private List<ResourceKey<CreativeModeTab>> tabs = new ArrayList<>();
     public List<ResourceKey<CreativeModeTab>> GetCreativeTabs() { return tabs; }
 
-    public T creativeTab(ResourceKey<CreativeModeTab> tab) {
+    public T creativeTab(@NotNull ResourceKey<CreativeModeTab> tab) {
+        Objects.requireNonNull(tab, "Creative Tab argument provided to :" + getModuleName() + " is invalid.");
         tabs.add(tab);
         return self();
     }
@@ -73,6 +78,7 @@ public abstract class SimplyItemInst <T extends SimplyItemInst<T>> extends Simpl
     public static List<SimplyItemTranslation> GetTranslations() { return translations; }
 
     public static void generateTranslations(FabricLanguageProvider.TranslationBuilder builder) {
+        if (translations.isEmpty()) return;
         for (SimplyItemTranslation translation : translations) {
             builder.add(translation.item(), translation.Name());
         }
