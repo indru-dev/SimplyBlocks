@@ -4,12 +4,12 @@ import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
-import nullworks.simply.blocks.items.types.SimplyFlatItem;
+import nullworks.simply.blocks.items.types.NWSBFlatItem;
 import org.jetbrains.annotations.NotNull;
 
-public class SimplyModelProviders extends FabricModelProvider {
+public class NWSBModelProviders extends FabricModelProvider {
 
-    public SimplyModelProviders(FabricPackOutput output) { super(output); }
+    public NWSBModelProviders(FabricPackOutput output) { super(output); }
     @Override public @NotNull String getName() { return "SimplyModelProviders"; }
 
     // For blocks
@@ -22,7 +22,7 @@ public class SimplyModelProviders extends FabricModelProvider {
         // We have to consider each item type.
 
         // Flat Items.
-        SimplyFlatItem.generate(itemModelGenerators);
+        NWSBFlatItem.generate(itemModelGenerators);
 
     }
 

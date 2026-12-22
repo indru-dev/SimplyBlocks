@@ -18,26 +18,36 @@ fabricApi {
 	}
 }
 
+def mc = property("minecraft_version") as String
+def loader = property("loader_version") as String
+def fabric_api = property("fabric_api_version") as String
+def jdk = property("jdk") as String
+
+def ver = "${project.version}+${mc}"
+
 dependencies {
 	// To change the versions see the gradle.properties file
-	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	minecraft "com.mojang:minecraft:${mc}"
+	implementation "net.fabricmc:fabric-loader:${loader}"
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
-	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api}"
 }
 
 processResources {
-	def version = project.version
-	inputs.property "version", version
+	def version = [
+	        "version": project.version,
+			"minecraft_version": mc
+	]
+	inputs.properties version
 
 	filesMatching("fabric.mod.json") {
-		expand "version": version
+		expand version
 	}
 }
 
 tasks.withType(JavaCompile).configureEach {
-	it.options.release = 25
+	it.options.release = Integer.parseInt(jdk.toString())
 }
 
 java {
@@ -46,15 +56,15 @@ java {
 	// If you remove this line, sources will not be generated.
 	withSourcesJar()
 
-	sourceCompatibility = JavaVersion.VERSION_25
-	targetCompatibility = JavaVersion.VERSION_25
+	sourceCompatibility = JavaVersion.toVersion(jdk)
+	targetCompatibility = JavaVersion.toVersion(jdk)
 }
 
 jar {
 	def projectName = project.name
 	inputs.property "projectName", projectName
 
-	from("LICENSE") {
+	from(rootProject.file("LICENSE")) {
 		rename { "${it}_$projectName"}
 	}
 }

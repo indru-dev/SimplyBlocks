@@ -5,16 +5,16 @@ import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
-import nullworks.simply.blocks.items.SimplyItemInst;
-import nullworks.simply.blocks.items.data.SimplyGeneratedItemData;
+import nullworks.simply.blocks.items.NWSBItemInstance;
+import nullworks.simply.blocks.items.data.NWSBGeneratedItemData;
 import org.apache.logging.log4j.core.config.plugins.validation.constraints.NotBlank;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class SimplyFlatItem extends SimplyItemInst<SimplyFlatItem> {
+public class NWSBFlatItem extends NWSBItemInstance<NWSBFlatItem> {
 
-    public SimplyFlatItem(String MOD_ID) { super(MOD_ID); }
+    public NWSBFlatItem(String MOD_ID) { super(MOD_ID); }
     @Override
     public String getGeneratorName() { return "Flat Item"; }
 
@@ -23,7 +23,7 @@ public class SimplyFlatItem extends SimplyItemInst<SimplyFlatItem> {
     boolean tex0;
     public Identifier GetTexture() { return layer0; }
 
-    public SimplyFlatItem texture(@NotBlank String texture) {
+    public NWSBFlatItem texture(@NotBlank String texture) {
         isBlank(texture, "texture");
         if (tex0) except2("Texture");
         tex0 = true;
@@ -36,18 +36,18 @@ public class SimplyFlatItem extends SimplyItemInst<SimplyFlatItem> {
     Because each item has a different amount of textures,
     and has different functions in Data Generation.
      */
-    private static List<SimplyGeneratedItemData> registry = new ArrayList<>();
-    public static List<SimplyGeneratedItemData> GetRegistry() { return registry; }
+    private static List<NWSBGeneratedItemData> registry = new ArrayList<>();
+    public static List<NWSBGeneratedItemData> GetRegistry() { return registry; }
 
     @Override
     public void register(Item item) {
-        registry.add(new SimplyGeneratedItemData(item, tex0, layer0, template));
+        registry.add(new NWSBGeneratedItemData(item, tex0, layer0, template));
     }
 
     // Called by datagen.
     public static void generate(ItemModelGenerators itemModelGenerators) {
         if (registry.isEmpty()) return;
-        for (SimplyGeneratedItemData dat : registry) {
+        for (NWSBGeneratedItemData dat : registry) {
             if (!(dat.tex0())) {
                 itemModelGenerators.generateFlatItem(dat.item(), dat.model());
             } else {
@@ -72,7 +72,7 @@ public class SimplyFlatItem extends SimplyItemInst<SimplyFlatItem> {
     // Getter by convention
     public ModelTemplate GetModelTemplate() { return template; }
 
-    public SimplyFlatItem isHandheld() {
+    public NWSBFlatItem isHandheld() {
         if (this.template_changed) except2("Model");
         else {
             this.template = ModelTemplates.FLAT_HANDHELD_ITEM;
@@ -81,7 +81,7 @@ public class SimplyFlatItem extends SimplyItemInst<SimplyFlatItem> {
         return self();
     }
 
-    public SimplyFlatItem isMace() {
+    public NWSBFlatItem isMace() {
         if (this.template_changed) except2("Model");
         else {
             this.template = ModelTemplates.FLAT_HANDHELD_MACE_ITEM;
@@ -90,7 +90,7 @@ public class SimplyFlatItem extends SimplyItemInst<SimplyFlatItem> {
         return self();
     }
 
-    public SimplyFlatItem isRod() {
+    public NWSBFlatItem isRod() {
         if (this.template_changed) except2("Model");
         else {
             this.template = ModelTemplates.FLAT_HANDHELD_ROD_ITEM;

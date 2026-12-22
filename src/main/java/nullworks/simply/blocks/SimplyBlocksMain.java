@@ -4,8 +4,6 @@ import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.resources.Identifier;
 
-import net.minecraft.world.item.CreativeModeTabs;
-import nullworks.simply.blocks.items.SimplyItemInst;
 import nullworks.simply.blocks.items.SimplyItems;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -17,6 +15,10 @@ public class SimplyBlocksMain implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		LOGGER.info("Loaded SimplyBlocks API!");
+
+		SimplyItems.newItem(MOD_ID)
+				.isMace()
+				.isHandheld();
 	}
 
 	public static Identifier id(String path) {

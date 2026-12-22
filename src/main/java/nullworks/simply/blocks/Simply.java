@@ -1,8 +1,8 @@
 package nullworks.simply.blocks;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
-import nullworks.simply.blocks.providers.SimplyEnglishProviders;
-import nullworks.simply.blocks.providers.SimplyModelProviders;
+import nullworks.simply.blocks.providers.NWSBEnglishProviders;
+import nullworks.simply.blocks.providers.NWSBModelProviders;
 
 public class Simply {
 
@@ -11,10 +11,10 @@ public class Simply {
         FabricDataGenerator.Pack pack = generator.createPack();
 
         // Models
-        pack.addProvider(SimplyModelProviders::new);
+        pack.addProvider(NWSBModelProviders::new);
 
         // Translations
-        pack.addProvider(SimplyEnglishProviders::new);
+        pack.addProvider(NWSBEnglishProviders::new);
 
     }
 

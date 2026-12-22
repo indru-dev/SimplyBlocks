@@ -1,18 +1,15 @@
 package nullworks.simply.blocks.providers;
 
-import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
-import nullworks.simply.blocks.internal.SimplyInstance;
-import nullworks.simply.blocks.items.SimplyItemInst;
-import nullworks.simply.blocks.items.SimplyItemTranslation;
+import nullworks.simply.blocks.items.NWSBItemInstance;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
 
-public class SimplyEnglishProviders extends FabricLanguageProvider {
-    public SimplyEnglishProviders(
+public class NWSBEnglishProviders extends FabricLanguageProvider {
+    public NWSBEnglishProviders(
             FabricPackOutput output,
             CompletableFuture<HolderLookup.Provider> lookup
     ) {
@@ -27,7 +24,7 @@ public class SimplyEnglishProviders extends FabricLanguageProvider {
             HolderLookup.Provider lookup,
             TranslationBuilder builder
     ) {
-        SimplyItemInst.generateTranslations(builder);
+        NWSBItemInstance.generateTranslations(builder);
     }
 
 }

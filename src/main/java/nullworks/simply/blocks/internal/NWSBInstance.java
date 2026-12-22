@@ -1,18 +1,14 @@
 package nullworks.simply.blocks.internal;
 
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import org.apache.logging.log4j.core.config.plugins.validation.constraints.NotBlank;
 
-import java.util.ArrayList;
-import java.util.List;
-
-public abstract class SimplyInstance <T extends SimplyInstance<T>> {
+public abstract class NWSBInstance<T extends NWSBInstance<T>> {
 
     protected String MODID;
     protected String ID;
     protected String NAME;
 
-    public SimplyInstance(String MOD_ID) { this.MODID = MOD_ID; }
+    public NWSBInstance(String MOD_ID) { this.MODID = MOD_ID; }
 
     // This makes it So I don't have to write boring code,
     // By just inheriting from this class
