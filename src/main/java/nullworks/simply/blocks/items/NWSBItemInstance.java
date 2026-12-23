@@ -2,6 +2,10 @@ package nullworks.simply.blocks.items;
 
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
+import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.model.*;
+import net.minecraft.client.renderer.item.ItemModel;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
@@ -23,9 +27,12 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
 import nullworks.simply.blocks.api.food.NWSBFoodDataInstance;
 import nullworks.simply.blocks.internal.NWSBInstance;
+import nullworks.simply.blocks.items.data.NWSBItemModelData;
+import org.apache.logging.log4j.core.config.plugins.validation.constraints.NotBlank;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Function;
@@ -84,7 +91,8 @@ public abstract class NWSBItemInstance<T extends NWSBItemInstance<T>> extends NW
             translations.add(new NWSBItemTranslation(item, NAME));
          }
 
-         register(item);
+         register(this, item);
+         created = true;
          return new SimplyItem(item);
     }
 
@@ -102,11 +110,6 @@ public abstract class NWSBItemInstance<T extends NWSBItemInstance<T>> extends NW
         tabs.add(tab);
         return self();
     }
-
-    // This gets filled in depending on item type.
-    // Important for textures and models.
-    // They must also check the validity of any functions they use (like texture())
-    public abstract void register(Item item);
 
     // We add a translation registry.
     // This gives our items actual english names.
@@ -220,6 +223,147 @@ public abstract class NWSBItemInstance<T extends NWSBItemInstance<T>> extends NW
     // For no tags.
     public T spawnegg(EntityType<?> entity) {
         return spawnegg(entity, new CompoundTag());
+    }
+
+    // We need model handling.
+    // Instead of every kind of model subclassing this,
+    // We use a different approach.
+
+    ModelTemplate template = ModelTemplates.FLAT_ITEM;
+    boolean template_changed = false;
+
+    // For single texture items.
+    Identifier texture;
+    boolean textureAssigned = false;
+
+    // For composite texture items.
+    List<Identifier> texlist = new ArrayList<>();
+    // Uses the above textureAssigned guard.
+    boolean isCompositeTex = false;
+
+    public T texture(@NotBlank String texture) {
+        isBlank(MODID, "Mod ID");
+        isBlank(texture, "Texture");
+        if (textureAssigned) throw new IllegalStateException("Texture passed in for item '" + NAME + "' from mod '" + MODID + "' twice.");
+        this.texture = Identifier.fromNamespaceAndPath(MODID, "item/" + texture);
+        this.textureAssigned = true;
+        return self();
+    }
+
+    public T layered(String... layers) {
+        isBlank(MODID, "Mod ID");
+        if (layers.length < 2 || layers.length > 3)
+            throw new IllegalStateException("Layers of texture given to item '" + NAME + "' from mod '" + MODID + "' is less than 2 or greater than 3.");
+        if (Arrays.stream(layers).toList().isEmpty())
+            throw new IllegalArgumentException("Layers of texture given to item '" + NAME + "' from mod '" + MODID + "' is empty.");
+        if (textureAssigned) throw new IllegalStateException("Texture passed in for item '" + NAME + "' from mod '" + MODID + "' twice.");
+
+        // Model Identification
+        if (template_changed) throw new IllegalStateException("Template already assigned in item '" + NAME + "' from mod '" + MODID + "'.");
+        if (layers.length == 2) this.template = ModelTemplates.TWO_LAYERED_ITEM;
+        if (layers.length == 3) this.template = ModelTemplates.THREE_LAYERED_ITEM;
+        template_changed = true;
+
+        for (String layer : layers) {
+            texlist.add(Identifier.fromNamespaceAndPath(MODID, "item/" + layer));
+        }
+        this.textureAssigned = true;
+        this.isCompositeTex = true;
+        return self();
+    }
+
+    private static List<NWSBItemModelData> registry = new ArrayList<>();
+    public static List<NWSBItemModelData> GetRegistry() { return registry; }
+
+    // This code is WAY too messy..... I definitely need to rework this.
+    // Please do not refer to this method.
+    private static void register(NWSBItemInstance<?> self, Item item) {
+        if (self.isCompositeTex) {
+            var top = self.texlist.size();
+            TextureMapping map = new TextureMapping();
+
+            if (top == 2 && self.template != ModelTemplates.TWO_LAYERED_ITEM)
+                throw new IllegalStateException("Invalid model template '" + self.template.toString() + "' for item with two textures.");
+            if (top == 3 && self.template != ModelTemplates.THREE_LAYERED_ITEM)
+                throw new IllegalStateException("Invalid model template '" + self.template.toString() + "' for item with three textures.");
+
+            int tex_index = 0;
+            for (Identifier tex : self.texlist) {
+                TextureSlot slot = switch (tex_index) {
+                    case 0 -> TextureSlot.LAYER0;
+                    case 1 -> TextureSlot.LAYER1;
+                    case 2 -> TextureSlot.LAYER2;
+                    default -> throw new IllegalStateException("Texture Slot not calculatable on registry of SimplyItemInstance.");
+                };
+
+                map.put(slot, new Material(tex));
+                tex_index++;
+            }
+
+            registry.add(new NWSBItemModelData(
+                    item,
+                    top,
+                    self.template,
+                    map
+            ));
+        } else {
+            if (!self.textureAssigned)
+                registry.add(new NWSBItemModelData(
+                        item,
+                        0,
+                        self.template,
+                        null
+                ));
+
+            registry.add(new NWSBItemModelData(
+                    item,
+                    1,
+                    self.template,
+                    TextureMapping.singleSlot(TextureSlot.LAYER0, new Material(self.texture))
+            ));
+        }
+    }
+
+    // Now that that is done, we can add a generating function for Datagen.
+    public static void generateModels(ItemModelGenerators generators) {
+        for (NWSBItemModelData data : registry) {
+
+            if (data.top() == 0) generators.generateFlatItem(data.item(), data.model());
+            else {
+                Identifier model = data.model().create(
+                        data.item(),
+                        data.layers(),
+                        generators.modelOutput
+                );
+                generators.itemModelOutput.accept(data.item(), ItemModelUtils.plainModel(model));
+            }
+
+        }
+    }
+
+    // Now, we add functions for users to configure the model.
+    public T isHandheld() {
+        isBlank(ID, "ID");
+        if (template_changed) throw new IllegalStateException("Model already written to item '" + ID);
+        template = ModelTemplates.FLAT_HANDHELD_ITEM;
+        template_changed = true;
+        return self();
+    }
+
+    public T isMace() {
+        isBlank(ID, "ID");
+        if (template_changed) throw new IllegalStateException("Model already written to item '" + ID);
+        template = ModelTemplates.FLAT_HANDHELD_MACE_ITEM;
+        template_changed = true;
+        return self();
+    }
+
+    public T isRod() {
+        isBlank(ID, "ID");
+        if (template_changed) throw new IllegalStateException("Model already written to item '" + ID);
+        template = ModelTemplates.FLAT_HANDHELD_ROD_ITEM;
+        template_changed = true;
+        return self();
     }
 
 }
